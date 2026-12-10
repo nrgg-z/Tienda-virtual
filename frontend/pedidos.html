@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mis pedidos — Tienda Virtual</title>
+    <meta name="description" content="Revisa el historial de todos tus pedidos en Tienda Virtual." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+
+    <header class="header">
+      <a href="index.html" class="header-logo">🛍️ Tienda Virtual</a>
+      <nav><!-- header.js --></nav>
+    </header>
+
+    <main class="contenedor">
+      <h2>Mis pedidos</h2>
+      <div id="pedidos-contenido">
+        <div class="loading">
+          <div class="spinner"></div>
+          <p>Cargando pedidos...</p>
+        </div>
+      </div>
+    </main>
+
+    <script src="js/api.js"></script>
+    <script src="js/header.js"></script>
+    <script src="js/pedidos.js"></script>
+  </body>
+</html>

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pago cancelado — Tienda Virtual</title>
+    <meta name="description" content="Tu pago fue cancelado. Puedes volver a tu carrito cuando quieras." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      .cancel-container {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        padding: 2rem;
+        background: var(--bg);
+        background-image: radial-gradient(ellipse at 50% 50%, rgba(239, 68, 68, 0.05) 0%, transparent 60%);
+      }
+      .cancel-card {
+        background: var(--bg-card);
+        border: 1px solid rgba(239, 68, 68, 0.2);
+        border-radius: 20px;
+        padding: 3rem 2.5rem;
+        max-width: 440px;
+        width: 100%;
+        text-align: center;
+        animation: fadeInUp 0.4s ease;
+      }
+      .cancel-icon {
+        font-size: 3.5rem;
+        display: block;
+        margin-bottom: 1.25rem;
+        opacity: 0.8;
+      }
+      .cancel-card h1 {
+        font-size: 1.6rem;
+        font-weight: 700;
+        margin-bottom: 0.75rem;
+      }
+      .cancel-card p {
+        color: var(--text-muted);
+        font-size: 0.95rem;
+        line-height: 1.6;
+        margin-bottom: 2rem;
+      }
+      .cancel-actions {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="cancel-container">
+      <div class="cancel-card">
+        <span class="cancel-icon">❌</span>
+        <h1>Pago cancelado</h1>
+        <p>
+          No se realizó ningún cargo.<br/>
+          Tu carrito sigue intacto, puedes volver a intentarlo cuando quieras.
+        </p>
+        <div class="cancel-actions">
+          <a href="carrito.html" class="btn-primary">Volver al carrito</a>
+          <a href="index.html" class="btn-secondary">Ver catálogo</a>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

@@ -2,20 +2,20 @@ const Categoria = require('./Categoria');
 const Producto = require('./Producto');
 const Usuario = require('./Usuario');
 const Carrito = require('./Carrito');
+const Pedido = require('./Pedido');
+const DetallePedido = require('./DetallePedido');
 
-// Una categoría tiene muchos productos
+// ─── Categoria ↔ Producto ─────────────────────────────────────────────────────
 Categoria.hasMany(Producto, {
   foreignKey: 'categoria_id',
   as: 'productos',
 });
-
-// Un producto pertenece a una categoría
 Producto.belongsTo(Categoria, {
   foreignKey: 'categoria_id',
   as: 'categoria',
 });
 
-// Un usuario tiene muchos items de carrito
+// ─── Usuario ↔ Carrito ────────────────────────────────────────────────────────
 Usuario.hasMany(Carrito, {
   foreignKey: 'usuario_id',
   as: 'itemsCarrito',
@@ -25,7 +25,7 @@ Carrito.belongsTo(Usuario, {
   as: 'usuario',
 });
 
-// Un producto puede estar en muchos carritos (de distintos usuarios)
+// ─── Producto ↔ Carrito ───────────────────────────────────────────────────────
 Producto.hasMany(Carrito, {
   foreignKey: 'producto_id',
   as: 'enCarritos',
@@ -35,4 +35,34 @@ Carrito.belongsTo(Producto, {
   as: 'producto',
 });
 
-module.exports = { Categoria, Producto, Usuario, Carrito };
+// ─── Usuario ↔ Pedido ─────────────────────────────────────────────────────────
+Usuario.hasMany(Pedido, {
+  foreignKey: 'usuario_id',
+  as: 'pedidos',
+});
+Pedido.belongsTo(Usuario, {
+  foreignKey: 'usuario_id',
+  as: 'usuario',
+});
+
+// ─── Pedido ↔ DetallePedido ───────────────────────────────────────────────────
+Pedido.hasMany(DetallePedido, {
+  foreignKey: 'pedido_id',
+  as: 'detalles',
+});
+DetallePedido.belongsTo(Pedido, {
+  foreignKey: 'pedido_id',
+  as: 'pedido',
+});
+
+// ─── Producto ↔ DetallePedido ─────────────────────────────────────────────────
+Producto.hasMany(DetallePedido, {
+  foreignKey: 'producto_id',
+  as: 'detalles',
+});
+DetallePedido.belongsTo(Producto, {
+  foreignKey: 'producto_id',
+  as: 'producto',
+});
+
+module.exports = { Categoria, Producto, Usuario, Carrito, Pedido, DetallePedido };

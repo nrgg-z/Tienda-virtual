@@ -1,28 +1,39 @@
 <!doctype html>
-<html lang="en">
+<html lang="es">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Tienda virtual</title>
+    <title>Catálogo — Tienda Virtual</title>
+    <meta name="description" content="Explora nuestro catálogo completo de productos en Tienda Virtual." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="css/style.css" />
   </head>
   <body>
+
     <header class="header">
-      <h1>Tienda Virtual</h1>
+      <a href="index.html" class="header-logo">🛍️ Tienda Virtual</a>
       <nav>
-        <a href="login.html">Iniciar sesión</a>
-        <a href="registro.html">Registrarse</a>
-        <a href="carrito.html">🛒 Carrito</a>
+        <!-- header.js rellena esto dinámicamente según la sesión -->
       </nav>
     </header>
+
     <main class="contenedor">
       <h2>Catálogo de Productos</h2>
       <div id="lista-productos" class="productos-grid">
-        <!-- Los productos se van a insertar aquí dinámicamente con JavaScript -->
+        <div class="loading">
+          <div class="spinner"></div>
+          <p>Cargando productos...</p>
+        </div>
       </div>
     </main>
 
+    <!-- Contenedor de notificaciones toast -->
+    <div class="toast-container" id="toast-container"></div>
+
     <script src="js/api.js"></script>
+    <script src="js/header.js"></script>
     <script src="js/catalogo.js"></script>
   </body>
 </html>

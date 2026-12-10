@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Panel de administración — Tienda Virtual</title>
+    <meta name="description" content="Panel de administración de Tienda Virtual. Gestiona productos, categorías y pedidos." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+
+    <header class="header">
+      <a href="index.html" class="header-logo">🛍️ Tienda Virtual</a>
+      <nav><!-- header.js --></nav>
+    </header>
+
+    <!-- Layout de dos columnas: sidebar + contenido -->
+    <div class="admin-layout">
+
+      <!-- Sidebar de navegación -->
+      <aside class="admin-sidebar">
+        <h3>Panel Admin</h3>
+        <button class="admin-nav-btn activo" id="nav-productos" onclick="cambiarSeccion('productos')">
+          📦 Productos
+        </button>
+        <button class="admin-nav-btn" id="nav-categorias" onclick="cambiarSeccion('categorias')">
+          🗂️ Categorías
+        </button>
+        <button class="admin-nav-btn" id="nav-pedidos" onclick="cambiarSeccion('pedidos')">
+          📋 Pedidos
+        </button>
+      </aside>
+
+      <!-- Área de contenido principal -->
+      <div class="admin-content">
+
+        <!-- ── Sección: Productos ───────────────────────────────────────── -->
+        <section class="admin-seccion visible" id="seccion-productos">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem;">
+            <h2>Gestión de Productos</h2>
+            <button class="btn-primary" onclick="abrirModalProducto()">+ Nuevo producto</button>
+          </div>
+          <div id="tabla-productos-container">
+            <div class="loading"><div class="spinner"></div><p>Cargando...</p></div>
+          </div>
+        </section>
+
+        <!-- ── Sección: Categorías ─────────────────────────────────────── -->
+        <section class="admin-seccion" id="seccion-categorias">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem;">
+            <h2>Gestión de Categorías</h2>
+            <button class="btn-primary" onclick="abrirModalCategoria()">+ Nueva categoría</button>
+          </div>
+          <div id="tabla-categorias-container">
+            <div class="loading"><div class="spinner"></div><p>Cargando...</p></div>
+          </div>
+        </section>
+
+        <!-- ── Sección: Pedidos ────────────────────────────────────────── -->
+        <section class="admin-seccion" id="seccion-pedidos">
+          <h2>Todos los pedidos</h2>
+          <div id="tabla-pedidos-container" style="margin-top:1.5rem;">
+            <div class="loading"><div class="spinner"></div><p>Cargando...</p></div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+
+    <!-- ── Modal: Producto ──────────────────────────────────────────────── -->
+    <div class="modal-overlay" id="modal-producto">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h3 id="modal-producto-titulo">Nuevo producto</h3>
+          <button class="modal-close" onclick="cerrarModalProducto()">✕</button>
+        </div>
+        <form id="form-producto" novalidate>
+          <input type="hidden" id="producto-id" />
+          <div class="form-group">
+            <label for="producto-nombre">Nombre</label>
+            <input type="text" id="producto-nombre" class="form-input" placeholder="Nombre del producto" required />
+          </div>
+          <div class="form-group">
+            <label for="producto-descripcion">Descripción</label>
+            <textarea id="producto-descripcion" class="form-input" placeholder="Descripción (opcional)"></textarea>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+            <div class="form-group">
+              <label for="producto-precio">Precio ($)</label>
+              <input type="number" id="producto-precio" class="form-input" placeholder="0.00" min="0" step="0.01" required />
+            </div>
+            <div class="form-group">
+              <label for="producto-stock">Stock</label>
+              <input type="number" id="producto-stock" class="form-input" placeholder="0" min="0" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="producto-categoria">Categoría</label>
+            <select id="producto-categoria" class="form-input" required>
+              <option value="">Selecciona una categoría...</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="producto-imagen">URL de imagen</label>
+            <input type="url" id="producto-imagen" class="form-input" placeholder="https://..." />
+          </div>
+          <div id="error-producto" class="mensaje-error" role="alert"></div>
+          <div style="display:flex; gap:0.75rem; margin-top:0.5rem;">
+            <button type="submit" id="btn-guardar-producto" class="btn-primary" style="flex:1;">Guardar</button>
+            <button type="button" class="btn-secondary" onclick="cerrarModalProducto()">Cancelar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- ── Modal: Categoría ─────────────────────────────────────────────── -->
+    <div class="modal-overlay" id="modal-categoria">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h3 id="modal-categoria-titulo">Nueva categoría</h3>
+          <button class="modal-close" onclick="cerrarModalCategoria()">✕</button>
+        </div>
+        <form id="form-categoria" novalidate>
+          <input type="hidden" id="categoria-id" />
+          <div class="form-group">
+            <label for="categoria-nombre">Nombre</label>
+            <input type="text" id="categoria-nombre" class="form-input" placeholder="Nombre de la categoría" required />
+          </div>
+          <div class="form-group">
+            <label for="categoria-descripcion">Descripción</label>
+            <textarea id="categoria-descripcion" class="form-input" placeholder="Descripción (opcional)"></textarea>
+          </div>
+          <div id="error-categoria" class="mensaje-error" role="alert"></div>
+          <div style="display:flex; gap:0.75rem; margin-top:0.5rem;">
+            <button type="submit" id="btn-guardar-categoria" class="btn-primary" style="flex:1;">Guardar</button>
+            <button type="button" class="btn-secondary" onclick="cerrarModalCategoria()">Cancelar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Toast notifications -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <script src="js/api.js"></script>
+    <script src="js/header.js"></script>
+    <script src="js/admin.js"></script>
+  </body>
+</html>
